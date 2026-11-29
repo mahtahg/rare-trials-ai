@@ -91,6 +91,13 @@ jobs:
       - name: Run
         shell: bash
         run: |
+          # Save partial results every 15 minutes: a runner that is lost mid-run (exit 143) otherwise loses everything.
+          git config user.name "eval-bot"; git config user.email "eval-bot@users.noreply.github.com"
+          ( while sleep 900; do
+              git add eval/results/${{ inputs.run_id }}/*shard${{ matrix.shard }}of* 2>/dev/null || continue
+              git commit -q -m "eval-open: ${{ inputs.run_id }} shard ${{ matrix.shard }} (partial) [skip ci]" || continue
+              for i in 1 2 3 4 5; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); done
+            done ) &
           python eval/harness_open.py --model-label "${{ steps.m.outputs.label }}" --questions "${{ inputs.questions }}" \
             --conditions "${{ inputs.conditions }}" --run-id "${{ inputs.run_id }}" \
             --shard "${{ matrix.shard }}/${{ inputs.n_shards }}" --max-minutes ${{ inputs.max_minutes }} \
