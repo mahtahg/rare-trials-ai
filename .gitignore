@@ -7,3 +7,7 @@ __pycache__/
 dist/
 data/raw/
 *.zip
+
+# derived from shard files by paper/acl/make_acl.py while open-model runs are in progress (force-add the final versions)
+eval/results/open-*/raw.jsonl
+eval/results/open-*/all_*
