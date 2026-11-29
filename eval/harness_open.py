@@ -63,15 +63,29 @@ def html_to_text(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 
+SEARCH_WAITS = (4, 12, 30)  # seconds before each retry; search engines often refuse requests from cloud runners
+
+
 async def web_search(query: str) -> tuple[str, bool]:
+    """Metasearch through `ddgs` (several engines, free). An empty answer or an exception is retried with backoff,
+    because engines throttle shared cloud addresses; the number of attempts is returned in the text for the log."""
+    import random
+
     def _run():
         from ddgs import DDGS
         return list(DDGS().text(query, max_results=8))
-    try:
-        res = await asyncio.to_thread(_run)
-        return json.dumps([{"title": r.get("title"), "url": r.get("href"), "snippet": r.get("body")} for r in res]), False
-    except Exception as e:  # noqa: BLE001
-        return f"search error: {type(e).__name__}: {e}", True
+    last = ""
+    for attempt, wait in enumerate((0, *SEARCH_WAITS), 1):
+        if wait:
+            await asyncio.sleep(wait + random.uniform(0, wait / 2))
+        try:
+            res = await asyncio.to_thread(_run)
+            if res:
+                return json.dumps([{"title": r.get("title"), "url": r.get("href"), "snippet": r.get("body")} for r in res]), False
+            last = "No results found."
+        except Exception as e:  # noqa: BLE001
+            last = f"{type(e).__name__}: {e}"
+    return f"search error after {attempt} attempts: {last}", True
 
 
 async def web_fetch(url: str) -> tuple[str, bool]:
