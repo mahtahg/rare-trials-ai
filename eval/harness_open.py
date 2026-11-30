@@ -285,22 +285,24 @@ async def main() -> int:
     done = set()
     if raw.exists():
         for line in raw.read_text().splitlines():
-            r = json.loads(line)
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:  # a torn last line from an interrupted write
+                continue
             if not r.get("error"):
                 done.add((r["qid"], r["condition"]))
     jobs = [(q, c) for q in qs for c in a.conditions.split(",") if (q["id"], c) not in done]
     print(f"{len(jobs)} runs pending ({len(done)} done) for {a.model_label}, shard {a.shard}", flush=True)
     t_end = time.monotonic() + 60 * a.max_minutes
-    with raw.open("a") as f:
-        for k, (q, c) in enumerate(jobs, 1):
-            if time.monotonic() > t_end:
-                print("time budget reached; re-run to resume", flush=True)
-                break
-            rec = await run_one(q, a.model_label, c, 0, a.base_url)
+    for k, (q, c) in enumerate(jobs, 1):
+        if time.monotonic() > t_end:
+            print("time budget reached; re-run to resume", flush=True)
+            break
+        rec = await run_one(q, a.model_label, c, 0, a.base_url)
+        with raw.open("a") as f:  # reopened per record, so a file replaced underneath is never written to blind
             f.write(json.dumps(rec) + "\n")
-            f.flush()
-            print(f"{k:4d}/{len(jobs)} {c:<10} {q['id']:<32} parsed={rec['parsed'] is not None} calls={len(rec['tool_calls'])} "
-                  f"{rec['latency_s']}s {rec['error'] or ''}", flush=True)
+        print(f"{k:4d}/{len(jobs)} {c:<10} {q['id']:<32} parsed={rec['parsed'] is not None} calls={len(rec['tool_calls'])} "
+              f"{rec['latency_s']}s {rec['error'] or ''}", flush=True)
     meta = out_dir / (f"meta.shard{i}of{n}.json" if n > 1 else "meta.json")  # one file per shard: shards commit in parallel
     m = json.loads(meta.read_text()) if meta.exists() else {"run_id": a.run_id, "model": a.model_label, "sessions": []}
     m["sampling"] = SAMPLING
