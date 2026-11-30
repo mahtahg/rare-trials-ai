@@ -1,9 +1,9 @@
 {
  "gemma/base": {
-  "complete": false,
+  "complete": true,
   "n": {
    "no_tools": 254,
-   "web_search": 0,
+   "web_search": 254,
    "biomcp_go": 254,
    "biomcp": 254
   },
@@ -23,10 +23,10 @@
   ]
  },
  "gemma/hard": {
-  "complete": false,
+  "complete": true,
   "n": {
    "no_tools": 60,
-   "web_search": 0,
+   "web_search": 60,
    "biomcp_go": 60,
    "biomcp": 60
   },
@@ -47,22 +47,22 @@
  "gptoss/base": {
   "complete": false,
   "n": {
-   "no_tools": 194,
-   "web_search": 0,
-   "biomcp_go": 187,
-   "biomcp": 184
+   "no_tools": 197,
+   "web_search": 21,
+   "biomcp_go": 188,
+   "biomcp": 185
   },
   "stops": {
    "malformed_output": 25,
-   "max_turns": 14,
-   "timeout": 18
+   "max_turns": 15,
+   "timeout": 22
   },
   "nudges": {
-   "empty": 94
+   "empty": 97
   },
   "fab": [
    0,
-   194
+   197
   ],
   "provenance": [
    "{\"llama_cpp\": \"b11669\", \"weights\": \"ggml-org/gpt-oss-20b-GGUF@41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf\", \"cost_usd\": 0}"
@@ -71,7 +71,7 @@
  "gptoss/hard": {
   "complete": false,
   "n": {
-   "no_tools": 32,
+   "no_tools": 34,
    "web_search": 0,
    "biomcp_go": 30,
    "biomcp": 30
@@ -82,11 +82,11 @@
    "malformed_output": 1
   },
   "nudges": {
-   "empty": 22
+   "empty": 24
   },
   "fab": [
    0,
-   32
+   34
   ],
   "provenance": [
    "{\"llama_cpp\": \"b11669\", \"weights\": \"ggml-org/gpt-oss-20b-GGUF@41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf\", \"cost_usd\": 0}"

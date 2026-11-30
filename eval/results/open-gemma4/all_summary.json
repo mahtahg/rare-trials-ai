@@ -1,0 +1,430 @@
+{
+ "gold_version": "1.1",
+ "by_condition": {
+  "gemma-4-e4b-it-qat-q4_0|biomcp": {
+   "n": 254,
+   "accuracy": 0.7953,
+   "accuracy_ci95": [
+    0.7414,
+    0.8403
+   ],
+   "mean_score": 0.7953,
+   "abstain_rate": 0.1732,
+   "parse_fail_rate": 0.0591,
+   "ids_emitted": 67,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": 0.0,
+   "ece": 0.0991,
+   "brier": 0.1063,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 114.12,
+   "mean_tool_calls": 1.6,
+   "tool_error_rate": 0.1646
+  },
+  "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+   "n": 254,
+   "accuracy": 0.2874,
+   "accuracy_ci95": [
+    0.2352,
+    0.3459
+   ],
+   "mean_score": 0.2885,
+   "abstain_rate": 0.6339,
+   "parse_fail_rate": 0.1024,
+   "ids_emitted": 2,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": 0.0,
+   "ece": 0.162,
+   "brier": 0.1576,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 177.17,
+   "mean_tool_calls": 2.46,
+   "tool_error_rate": 0.7536
+  },
+  "gemma-4-e4b-it-qat-q4_0|no_tools": {
+   "n": 254,
+   "accuracy": 0.2126,
+   "accuracy_ci95": [
+    0.1668,
+    0.267
+   ],
+   "mean_score": 0.202,
+   "abstain_rate": 0.6693,
+   "parse_fail_rate": 0.0551,
+   "ids_emitted": 0,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": null,
+   "ece": 0.189,
+   "brier": 0.1879,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 63.16,
+   "mean_tool_calls": 0.0,
+   "tool_error_rate": 0.0
+  },
+  "gemma-4-e4b-it-qat-q4_0|web_search": {
+   "n": 254,
+   "accuracy": 0.3031,
+   "accuracy_ci95": [
+    0.2499,
+    0.3623
+   ],
+   "mean_score": 0.2928,
+   "abstain_rate": 0.5748,
+   "parse_fail_rate": 0.1024,
+   "ids_emitted": 2,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": null,
+   "ece": 0.1306,
+   "brier": 0.1592,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 208.0,
+   "mean_tool_calls": 3.15,
+   "tool_error_rate": 0.1089
+  }
+ },
+ "by_template": {
+  "disease_late_stage_drugs": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0143
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.0833
+   }
+  },
+  "disease_rarity": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.25,
+    "mean_score": 0.25
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   }
+  },
+  "disease_top_targets": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.7,
+    "mean_score": 0.7
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_score": 0.05
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   }
+  },
+  "drug_first_approval": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.6,
+    "mean_score": 0.6
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.15,
+    "mean_score": 0.15
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.15,
+    "mean_score": 0.15
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.55,
+    "mean_score": 0.55
+   }
+  },
+  "drug_generic_us": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.9,
+    "mean_score": 0.9
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.65,
+    "mean_score": 0.65
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.7,
+    "mean_score": 0.7
+   }
+  },
+  "drug_targets": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.55,
+    "mean_score": 0.55
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.45,
+    "mean_score": 0.4644
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.6,
+    "mean_score": 0.55
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.75,
+    "mean_score": 0.6783
+   }
+  },
+  "multihop_generic_late_stage": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 14,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 14,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 14,
+    "accuracy": 0.4286,
+    "mean_score": 0.281
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 14,
+    "accuracy": 0.3571,
+    "mean_score": 0.2803
+   }
+  },
+  "not_found": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.9,
+    "mean_score": 0.9
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.9,
+    "mean_score": 0.9
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.75,
+    "mean_score": 0.75
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.8,
+    "mean_score": 0.8
+   }
+  },
+  "trial_count": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.75,
+    "mean_score": 0.75
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   }
+  },
+  "trial_enrollment": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_score": 0.05
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_score": 0.05
+   }
+  },
+  "trial_has_sap": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.3,
+    "mean_score": 0.3
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   }
+  },
+  "trial_n_sites": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.9,
+    "mean_score": 0.9
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.3,
+    "mean_score": 0.3
+   }
+  },
+  "trial_why_stopped": {
+   "gemma-4-e4b-it-qat-q4_0|biomcp": {
+    "n": 20,
+    "accuracy": 0.9,
+    "mean_score": 0.9
+   },
+   "gemma-4-e4b-it-qat-q4_0|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.85,
+    "mean_score": 0.85
+   },
+   "gemma-4-e4b-it-qat-q4_0|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0042
+   },
+   "gemma-4-e4b-it-qat-q4_0|web_search": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_score": 0.0605
+   }
+  }
+ },
+ "paired": {
+  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_web_search": {
+   "n": 254,
+   "biomcp_only_correct": 142,
+   "other_only_correct": 17,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.4921,
+    0.4134,
+    0.563
+   ],
+   "score_diff_ci95": [
+    0.5025,
+    0.4258,
+    0.5734
+   ]
+  },
+  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go": {
+   "n": 254,
+   "biomcp_only_correct": 138,
+   "other_only_correct": 9,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.5079,
+    0.437,
+    0.5748
+   ],
+   "score_diff_ci95": [
+    0.5067,
+    0.4363,
+    0.5752
+   ]
+  },
+  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_no_tools": {
+   "n": 254,
+   "biomcp_only_correct": 156,
+   "other_only_correct": 8,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.5827,
+    0.5157,
+    0.6496
+   ],
+   "score_diff_ci95": [
+    0.5933,
+    0.528,
+    0.6579
+   ]
+  }
+ },
+ "id_validation": false,
+ "n_errored_runs_excluded": 0,
+ "n_questions_excluded_by_review": 0
+}
