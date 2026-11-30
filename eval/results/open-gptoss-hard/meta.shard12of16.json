@@ -1,0 +1,18 @@
+{
+ "run_id": "open-gptoss-hard",
+ "model": "gpt-oss-20b-mxfp4",
+ "sessions": [
+  {
+   "shard": "12/16",
+   "finished_at": "2026-11-30T08:00:40.835014+00:00",
+   "pending_at_start": 0
+  }
+ ],
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "tool_output_chars": 12000,
+ "timeout_s": 1200,
+ "max_turns": 20
+}
