@@ -99,9 +99,17 @@ def open_run(run: str, tier: str) -> dict | None:
     fab = sum(1 for r in nt if not r["tool_calls"] and CLAIM.search(r.get("final_text") or ""))
     stops = Counter(r.get("stop_reason") for r in raw.values() if r.get("stop_reason"))
     nudges = Counter(k for r in raw.values() for k in (r.get("nudges") or []))
+    web = Counter()
+    for (q, c), r in raw.items():
+        if c == "web_search":
+            for t in r.get("tool_calls") or []:
+                web[t["name"]] += 1
+                web[t["name"] + "_err"] += bool(t.get("is_error"))
     complete = all(len(cells.get(c, {})) == TIERS[tier][1] for c in CONDS)
     return {"cells": cells, "complete": complete, "n": {c: len(cells.get(c, {})) for c in CONDS}, "fab": (fab, len(nt)),
-            "stops": dict(stops), "nudges": dict(nudges), "runs": len(raw), "parse_fail": sum(1 for c in cells.values() for x in c.values() if x.get("parse_fail")),
+            "stops": dict(stops), "nudges": dict(nudges), "web": dict(web), "runs": len(raw),
+            "stopped": {(q, c) for (q, c), r in raw.items() if r.get("stop_reason")},
+            "stops_by_cond": dict(Counter(c for (q, c), r in raw.items() if r.get("stop_reason"))), "parse_fail": sum(1 for c in cells.values() for x in c.values() if x.get("parse_fail")),
             "provenance": sorted({p.read_text().strip() for p in d.glob("provenance.shard*.json")})}
 
 
@@ -127,6 +135,15 @@ def paired_open(o: dict, other: str) -> dict:
     bb, cc = sum(p and not r for p, r in zip(x, y)), sum(r and not p for p, r in zip(x, y))
     d = paired_bootstrap([float(v) for v in x], [float(v) for v in y], iters=10000, seed=7)
     return {"n": len(q), "b": bb, "c": cc, "p": mcnemar_exact(bb, cc), "delta": d}
+
+
+def paired_open_nostop(o: dict, other: str) -> dict:
+    """RareMCP vs `other` on the questions where neither run hit a model-side stop."""
+    a, b, st = o["cells"]["biomcp"], o["cells"][other], o["stopped"]
+    q = [i for i in sorted(set(a) & set(b)) if (i, "biomcp") not in st and (i, other) not in st]
+    bb = sum(a[i]["correct"] and not b[i]["correct"] for i in q)
+    cc = sum(b[i]["correct"] and not a[i]["correct"] for i in q)
+    return {"n": len(q), "b": bb, "c": cc, "p": mcnemar_exact(bb, cc), "delta": (bb - cc) / len(q) if q else 0.0}
 
 
 def ready(op: dict, key: str) -> bool:
@@ -239,20 +256,55 @@ def open_paragraph(op: dict) -> str:
             f"{100 * pw['delta'][0]:+.1f} points, $P={fmt_p(pw['p']).strip('$')}$; minus BioMCP {100 * pb['delta'][0]:+.1f}, "
             f"$P={fmt_p(pb['p']).strip('$')}$); on the hard tier the figures were {pct(ah['biomcp'][0] / 60)}\\%, "
             f"{pct(ah['web_search'][0] / 60)}\\%, {pct(ah['biomcp_go'][0] / 60)}\\% and {pct(ah['no_tools'][0] / 60)}\\%.")
-    fabs = "; ".join(f"{n}: {op[(k, 'base')]['fab'][0] + op[(k, 'hard')]['fab'][0]} of "
-                     f"{op[(k, 'base')]['fab'][1] + op[(k, 'hard')]['fab'][1]}" for k, n in done)
-    stops, nud = Counter(), []
+    fab = {n: (sum(op[(k, t)]["fab"][0] for t in TIERS), sum(op[(k, t)]["fab"][1] for t in TIERS)) for k, n in done}
+    if not any(f for f, _ in fab.values()):
+        fab_s = (" The fabricated-tool-use screen flagged none of the no-tools answers ("
+                 + "; ".join(f"{n}: 0 of {m}" for n, (_, m) in fab.items()) + ").")
+    else:
+        fab_s = (" The fabricated-tool-use screen flagged " + "; ".join(f"{n}: {f} of {m}" for n, (f, m) in fab.items())
+                 + " no-tools answers \\textcolor{red}{[read and confirm each flag before submission]}.")
+    names = {"timeout": "time-outs", "max_turns": "turn-cap stops", "malformed_output": "malformed outputs"}
+    per, web_s = [], []
     for k, n in done:
-        c, runs = Counter(), 0
+        c, s, w, runs = Counter(), Counter(), Counter(), 0
         for t in TIERS:
-            stops.update(op[(k, t)]["stops"])
+            s.update(op[(k, t)]["stops"])
             c.update(op[(k, t)]["nudges"])
+            w.update(op[(k, t)]["web"])
             runs += op[(k, t)]["runs"]
-        nud.append(f"{n} {c.get('text_tool_call', 0)} text-written tool calls and {c.get('empty', 0)} empty turns in {runs:,} runs")
-    return (" ".join(parts) + f" The fabricated-tool-use screen flagged no-tools answers as follows ({fabs}); "
-            "\\textcolor{red}{[read and confirm each flag before submission]}. "
-            + f"The client's one-time reply was needed for {'; '.join(nud)}. "
-            + (f"Model-side stops, scored incorrect: {', '.join(f'{v} {k.replace(chr(95), chr(32))}' for k, v in stops.items())}." if stops else "")
+        bits = []
+        if c.get("text_tool_call"):
+            bits.append(f"{c['text_tool_call']} tool calls written as text")
+        if c.get("empty"):
+            bits.append(f"{c['empty']} empty turn{'s' if c['empty'] != 1 else ''}")
+        stop_s = ", ".join(f"{v} {names.get(x, x.replace(chr(95), chr(32)))}" for x, v in s.most_common())
+        per.append(f"{n} ({runs:,} runs): one-time reply after {' and '.join(bits) or 'no turn'}; "
+                   f"model-side stops, scored incorrect: {stop_s or 'none'}")
+        if w.get("WebSearch"):
+            web_s.append(f"{n} {w['WebSearch_err']} of {w['WebSearch']:,} "
+                         f"({pct(w['WebSearch_err'] / w['WebSearch'])}\\%)")
+    sens = []
+    for k, n in done:
+        tot = Counter()
+        for t in TIERS:
+            tot.update(op[(k, t)]["stops_by_cond"])
+        if max(tot.values(), default=0) <= 0.05 * sum(TIERS[t][1] for t in TIERS):
+            continue
+        share = ", ".join(f"{lab} {pct(tot.get(c, 0) / 314)}\\%" for c, lab in
+                          [("web_search", "web search"), ("biomcp_go", "BioMCP"), ("biomcp", "RareMCP")])
+        cmp_ = []
+        for t in TIERS:
+            for o, lab in [("web_search", "web search"), ("biomcp_go", "BioMCP")]:
+                s = paired_open_nostop(op[(k, t)], o)
+                cmp_.append(f"{t} tier vs {lab} {100 * s['delta']:+.1f} points ({s['b']} vs {s['c']} discordant, "
+                            f"$n={s['n']}$, $P={fmt_p(s['p']).strip('$')}$)")
+        sens.append(f"{n}'s stops were concentrated in the slower conditions (share of runs stopped: {share}). "
+                    f"Restricted to questions on which neither paired run stopped, the RareMCP advantage was "
+                    + "; ".join(cmp_) + ". These restricted comparisons condition on an outcome of the tools and "
+                    "are reported only to show how much of the gap comes from runs that did not finish.")
+    return (" ".join(parts) + fab_s + " " + "; ".join(per) + ". " + " ".join(sens) + (" " if sens else "")
+            + (f"Web searches that returned no results or timed out after four attempts: {'; '.join(web_s)}; "
+               "most failed page fetches were HTTP 400 or 404 responses to URLs the model built itself." if web_s else "")
             + "\n")
 
 

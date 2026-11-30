@@ -23,7 +23,7 @@ Section references are to `raremcp_acl.tex`. Items still to settle before submis
 ## C. Did you run computational experiments? Yes
 - **C1 Parameters and compute reported?**
   - Model sizes: Gemma 4 E4B (about 4B effective parameters) and gpt-oss-20b (about 21B total, 3.6B active). Claude model sizes are not public.
-  - Compute is in Appendix D, "Compute". **TO DO:** add the open-model runner hours from the run logs.
+  - Compute is in Appendix D, "Compute": open-weight jobs used 462 runner-hours (215 jobs on free 4-vCPU, 16 GB runners, including failed and repeated attempts); closed-model runs about 13 h of run time.
 - **C2 Experimental setup and hyperparameters?** Yes (§4).
   - Shared system prompt, 20-turn cap and timeouts.
   - Sampling: Claude Code defaults for Claude. Developer-recommended settings for the open models: Gemma temperature 1.0, top-p 0.95, top-k 64; gpt-oss temperature 1.0, top-p 1.0.

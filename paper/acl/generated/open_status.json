@@ -45,24 +45,24 @@
   ]
  },
  "gptoss/base": {
-  "complete": false,
+  "complete": true,
   "n": {
-   "no_tools": 251,
-   "web_search": 250,
-   "biomcp_go": 249,
-   "biomcp": 248
+   "no_tools": 254,
+   "web_search": 254,
+   "biomcp_go": 254,
+   "biomcp": 254
   },
   "stops": {
-   "malformed_output": 33,
-   "max_turns": 60,
+   "malformed_output": 34,
+   "max_turns": 64,
    "timeout": 86
   },
   "nudges": {
-   "empty": 134
+   "empty": 138
   },
   "fab": [
    0,
-   251
+   254
   ],
   "provenance": [
    "{\"llama_cpp\": \"b11669\", \"weights\": \"ggml-org/gpt-oss-20b-GGUF@41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf\", \"cost_usd\": 0}"

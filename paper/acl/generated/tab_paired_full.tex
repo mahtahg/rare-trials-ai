@@ -14,7 +14,9 @@ Base & Claude Haiku 5.5 & No tools & 254 & 148 & 1 & $4.2\times10^{-43}$ & +57.9
 Base & Gemma 4 E4B & Web search & 254 & 142 & 17 & $9.5\times10^{-26}$ & +49.2 (41.7 to 56.7) \\
 Base & Gemma 4 E4B & BioMCP & 254 & 138 & 9 & $8.2\times10^{-31}$ & +50.8 (43.7 to 57.9) \\
 Base & Gemma 4 E4B & No tools & 254 & 156 & 8 & $9.8\times10^{-37}$ & +58.3 (51.2 to 65.0) \\
-Base & gpt-oss-20b & all & \multicolumn{5}{c}{\pend} \\
+Base & gpt-oss-20b & Web search & 254 & 119 & 5 & $2.2\times10^{-29}$ & +44.9 (38.2 to 51.2) \\
+Base & gpt-oss-20b & BioMCP & 254 & 102 & 8 & $6.8\times10^{-22}$ & +37.0 (30.3 to 43.7) \\
+Base & gpt-oss-20b & No tools & 254 & 142 & 2 & $9.4\times10^{-40}$ & +55.1 (48.8 to 61.4) \\
 Hard & Claude Sonnet 5.5 & Web search & 60 & 7 & 7 & 1.00 & +0.0 (-11.7 to 11.7) \\
 Hard & Claude Sonnet 5.5 & BioMCP & 60 & 8 & 5 & 0.58 & +5.0 (-6.7 to 16.7) \\
 Hard & Claude Sonnet 5.5 & No tools & 60 & 31 & 7 & $1.2\times10^{-4}$ & +40.0 (23.3 to 56.7) \\
@@ -24,7 +26,9 @@ Hard & Claude Haiku 5.5 & No tools & 60 & 35 & 4 & $3.4\times10^{-7}$ & +51.7 (3
 Hard & Gemma 4 E4B & Web search & 60 & 25 & 2 & $5.6\times10^{-6}$ & +38.3 (25.0 to 51.7) \\
 Hard & Gemma 4 E4B & BioMCP & 60 & 26 & 0 & $3.0\times10^{-8}$ & +43.3 (30.0 to 56.7) \\
 Hard & Gemma 4 E4B & No tools & 60 & 29 & 2 & $4.6\times10^{-7}$ & +45.0 (30.0 to 60.0) \\
-Hard & gpt-oss-20b & all & \multicolumn{5}{c}{\pend} \\
+Hard & gpt-oss-20b & Web search & 60 & 19 & 3 & $8.6\times10^{-4}$ & +26.7 (13.3 to 40.0) \\
+Hard & gpt-oss-20b & BioMCP & 60 & 14 & 4 & 0.03 & +16.7 (3.3 to 30.0) \\
+Hard & gpt-oss-20b & No tools & 60 & 21 & 4 & $9.1\times10^{-4}$ & +28.3 (13.3 to 43.3) \\
 \bottomrule
 \end{tabular}}
 \caption{Paired comparisons of RareMCP with each comparator (gold v1.1). RareMCP only / Comparator only: discordant questions. $P$: exact two-sided McNemar. $\Delta$: accuracy difference in points with a question-level paired bootstrap interval (10,000 resamples). Claude rows use RareMCP 0.1.0 as run.}

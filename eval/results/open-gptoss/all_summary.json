@@ -1,0 +1,430 @@
+{
+ "gold_version": "1.1",
+ "by_condition": {
+  "gpt-oss-20b-mxfp4|biomcp": {
+   "n": 254,
+   "accuracy": 0.9213,
+   "accuracy_ci95": [
+    0.8815,
+    0.9485
+   ],
+   "mean_score": 0.9184,
+   "abstain_rate": 0.0748,
+   "parse_fail_rate": 0.0512,
+   "ids_emitted": 134,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": 0.0,
+   "ece": 0.0766,
+   "brier": 0.0828,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 120.84,
+   "mean_tool_calls": 1.67,
+   "tool_error_rate": 0.0448
+  },
+  "gpt-oss-20b-mxfp4|biomcp_go": {
+   "n": 254,
+   "accuracy": 0.5512,
+   "accuracy_ci95": [
+    0.4897,
+    0.6111
+   ],
+   "mean_score": 0.5541,
+   "abstain_rate": 0.0866,
+   "parse_fail_rate": 0.2913,
+   "ids_emitted": 70,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": 0.0286,
+   "ece": 0.1617,
+   "brier": 0.1802,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 379.58,
+   "mean_tool_calls": 7.96,
+   "tool_error_rate": 0.5947
+  },
+  "gpt-oss-20b-mxfp4|no_tools": {
+   "n": 254,
+   "accuracy": 0.3701,
+   "accuracy_ci95": [
+    0.313,
+    0.431
+   ],
+   "mean_score": 0.359,
+   "abstain_rate": 0.4449,
+   "parse_fail_rate": 0.0079,
+   "ids_emitted": 27,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": null,
+   "ece": 0.1888,
+   "brier": 0.2342,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 63.63,
+   "mean_tool_calls": 0.0,
+   "tool_error_rate": 0.0
+  },
+  "gpt-oss-20b-mxfp4|web_search": {
+   "n": 254,
+   "accuracy": 0.4724,
+   "accuracy_ci95": [
+    0.4119,
+    0.5338
+   ],
+   "mean_score": 0.458,
+   "abstain_rate": 0.0984,
+   "parse_fail_rate": 0.3898,
+   "ids_emitted": 40,
+   "invalid_id_rate": null,
+   "ungrounded_id_rate": null,
+   "ece": 0.1508,
+   "brier": 0.1895,
+   "mean_api_equiv_cost_usd": 0.0,
+   "total_api_equiv_cost_usd": 0.0,
+   "median_latency_s": 786.77,
+   "mean_tool_calls": 11.35,
+   "tool_error_rate": 0.3169
+  }
+ },
+ "by_template": {
+  "disease_late_stage_drugs": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.95
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.25,
+    "mean_score": 0.2383
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.45,
+    "mean_score": 0.365
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.35,
+    "mean_score": 0.2757
+   }
+  },
+  "disease_rarity": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.4,
+    "mean_score": 0.4
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.5,
+    "mean_score": 0.5
+   }
+  },
+  "disease_top_targets": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.25,
+    "mean_score": 0.26
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_score": 0.07
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   }
+  },
+  "drug_first_approval": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.35,
+    "mean_score": 0.35
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.35,
+    "mean_score": 0.35
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.8,
+    "mean_score": 0.8
+   }
+  },
+  "drug_generic_us": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.95
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.8,
+    "mean_score": 0.8
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.8,
+    "mean_score": 0.8
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.6,
+    "mean_score": 0.6
+   }
+  },
+  "drug_targets": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.9311
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.9
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.75,
+    "mean_score": 0.7333
+   }
+  },
+  "multihop_generic_late_stage": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 14,
+    "accuracy": 1.0,
+    "mean_score": 0.9484
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 14,
+    "accuracy": 0.5714,
+    "mean_score": 0.5119
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 14,
+    "accuracy": 0.5,
+    "mean_score": 0.3984
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 14,
+    "accuracy": 0.4286,
+    "mean_score": 0.331
+   }
+  },
+  "not_found": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.95
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.6,
+    "mean_score": 0.6
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.7,
+    "mean_score": 0.7
+   }
+  },
+  "trial_count": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 0.3,
+    "mean_score": 0.3
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.4,
+    "mean_score": 0.4
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_score": 0.05
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   }
+  },
+  "trial_enrollment": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.95
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.75,
+    "mean_score": 0.85
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.45,
+    "mean_score": 0.45
+   }
+  },
+  "trial_has_sap": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.2,
+    "mean_score": 0.2
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.3,
+    "mean_score": 0.3
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.6,
+    "mean_score": 0.6
+   }
+  },
+  "trial_n_sites": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 1.0,
+    "mean_score": 1.0
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.1,
+    "mean_score": 0.1
+   }
+  },
+  "trial_why_stopped": {
+   "gpt-oss-20b-mxfp4|biomcp": {
+    "n": 20,
+    "accuracy": 0.9,
+    "mean_score": 0.9
+   },
+   "gpt-oss-20b-mxfp4|biomcp_go": {
+    "n": 20,
+    "accuracy": 0.95,
+    "mean_score": 0.95
+   },
+   "gpt-oss-20b-mxfp4|no_tools": {
+    "n": 20,
+    "accuracy": 0.0,
+    "mean_score": 0.0459
+   },
+   "gpt-oss-20b-mxfp4|web_search": {
+    "n": 20,
+    "accuracy": 0.75,
+    "mean_score": 0.7255
+   }
+  }
+ },
+ "paired": {
+  "gpt-oss-20b-mxfp4|biomcp_vs_biomcp_go": {
+   "n": 254,
+   "biomcp_only_correct": 102,
+   "other_only_correct": 8,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.3701,
+    0.3031,
+    0.437
+   ],
+   "score_diff_ci95": [
+    0.3643,
+    0.2998,
+    0.4294
+   ]
+  },
+  "gpt-oss-20b-mxfp4|biomcp_vs_web_search": {
+   "n": 254,
+   "biomcp_only_correct": 119,
+   "other_only_correct": 5,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.4488,
+    0.3819,
+    0.5118
+   ],
+   "score_diff_ci95": [
+    0.4604,
+    0.3965,
+    0.5244
+   ]
+  },
+  "gpt-oss-20b-mxfp4|biomcp_vs_no_tools": {
+   "n": 254,
+   "biomcp_only_correct": 142,
+   "other_only_correct": 2,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.5512,
+    0.4882,
+    0.6142
+   ],
+   "score_diff_ci95": [
+    0.5594,
+    0.4995,
+    0.6206
+   ]
+  }
+ },
+ "id_validation": false,
+ "n_errored_runs_excluded": 0,
+ "n_questions_excluded_by_review": 0
+}
