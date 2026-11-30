@@ -285,8 +285,10 @@ def main() -> int:
     recs = [json.loads(line) for line in (run / "raw.jsonl").read_text().splitlines() if line.strip()]
     # keep the last successful record per job
     dedup = {}
-    for r in recs:
-        dedup[(r["qid"], r["model"], r["condition"], r["rep"])] = r
+    for r in recs:  # latest record wins, except that an infrastructure error never replaces a completed answer
+        k = (r["qid"], r["model"], r["condition"], r["rep"])
+        if not r.get("error") or k not in dedup or dedup[k].get("error"):
+            dedup[k] = r
     recs = [r for r in dedup.values() if r["qid"] in qs]
     errored = [r for r in recs if r.get("error")]
     recs = [r for r in recs if not r.get("error")]  # infrastructure failures (usage limits, timeouts) are not model answers

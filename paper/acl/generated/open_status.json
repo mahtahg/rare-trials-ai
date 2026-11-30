@@ -47,22 +47,22 @@
  "gptoss/base": {
   "complete": false,
   "n": {
-   "no_tools": 197,
-   "web_search": 21,
-   "biomcp_go": 188,
-   "biomcp": 185
+   "no_tools": 208,
+   "web_search": 146,
+   "biomcp_go": 199,
+   "biomcp": 196
   },
   "stops": {
-   "malformed_output": 25,
-   "max_turns": 15,
-   "timeout": 22
+   "malformed_output": 29,
+   "max_turns": 39,
+   "timeout": 62
   },
   "nudges": {
-   "empty": 97
+   "empty": 108
   },
   "fab": [
    0,
-   197
+   208
   ],
   "provenance": [
    "{\"llama_cpp\": \"b11669\", \"weights\": \"ggml-org/gpt-oss-20b-GGUF@41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf\", \"cost_usd\": 0}"
@@ -71,22 +71,22 @@
  "gptoss/hard": {
   "complete": false,
   "n": {
-   "no_tools": 34,
-   "web_search": 0,
-   "biomcp_go": 30,
-   "biomcp": 30
+   "no_tools": 37,
+   "web_search": 24,
+   "biomcp_go": 34,
+   "biomcp": 33
   },
   "stops": {
-   "timeout": 12,
-   "max_turns": 1,
+   "timeout": 22,
+   "max_turns": 10,
    "malformed_output": 1
   },
   "nudges": {
-   "empty": 24
+   "empty": 27
   },
   "fab": [
    0,
-   34
+   37
   ],
   "provenance": [
    "{\"llama_cpp\": \"b11669\", \"weights\": \"ggml-org/gpt-oss-20b-GGUF@41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf\", \"cost_usd\": 0}"

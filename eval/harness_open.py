@@ -283,8 +283,9 @@ async def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     raw = out_dir / f"raw.shard{i}of{n}.jsonl" if n > 1 else out_dir / "raw.jsonl"
     done = set()
-    if raw.exists():
-        for line in raw.read_text().splitlines():
+    # Resume from every shard file in the run directory, so a run can be re-split into more shards.
+    for prev in sorted(out_dir.glob("raw.shard*of*.jsonl")) + ([out_dir / "raw.jsonl"] if n == 1 and raw.exists() else []):
+        for line in prev.read_text().splitlines():
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:  # a torn last line from an interrupted write
