@@ -375,20 +375,20 @@
   }
  },
  "paired": {
-  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_web_search": {
+  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go": {
    "n": 254,
-   "biomcp_only_correct": 142,
-   "other_only_correct": 17,
+   "biomcp_only_correct": 138,
+   "other_only_correct": 9,
    "mcnemar_p": 0.0,
    "acc_diff_ci95": [
-    0.4921,
-    0.4134,
-    0.563
+    0.5079,
+    0.437,
+    0.5748
    ],
    "score_diff_ci95": [
-    0.5025,
-    0.4258,
-    0.5734
+    0.5067,
+    0.4363,
+    0.5752
    ]
   },
   "gemma-4-e4b-it-qat-q4_0|biomcp_vs_no_tools": {
@@ -407,20 +407,20 @@
     0.6579
    ]
   },
-  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go": {
+  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_web_search": {
    "n": 254,
-   "biomcp_only_correct": 138,
-   "other_only_correct": 9,
+   "biomcp_only_correct": 142,
+   "other_only_correct": 17,
    "mcnemar_p": 0.0,
    "acc_diff_ci95": [
-    0.5079,
-    0.437,
-    0.5748
+    0.4921,
+    0.4134,
+    0.563
    ],
    "score_diff_ci95": [
-    0.5067,
-    0.4363,
-    0.5752
+    0.5025,
+    0.4258,
+    0.5734
    ]
   }
  },

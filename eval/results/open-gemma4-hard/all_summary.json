@@ -199,22 +199,6 @@
   }
  },
  "paired": {
-  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go": {
-   "n": 60,
-   "biomcp_only_correct": 26,
-   "other_only_correct": 0,
-   "mcnemar_p": 0.0,
-   "acc_diff_ci95": [
-    0.4333,
-    0.3,
-    0.55
-   ],
-   "score_diff_ci95": [
-    0.4333,
-    0.3,
-    0.55
-   ]
-  },
   "gemma-4-e4b-it-qat-q4_0|biomcp_vs_no_tools": {
    "n": 60,
    "biomcp_only_correct": 29,
@@ -229,6 +213,22 @@
     0.45,
     0.3,
     0.5833
+   ]
+  },
+  "gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go": {
+   "n": 60,
+   "biomcp_only_correct": 26,
+   "other_only_correct": 0,
+   "mcnemar_p": 0.0,
+   "acc_diff_ci95": [
+    0.4333,
+    0.3,
+    0.55
+   ],
+   "score_diff_ci95": [
+    0.4333,
+    0.3,
+    0.55
    ]
   },
   "gemma-4-e4b-it-qat-q4_0|biomcp_vs_web_search": {

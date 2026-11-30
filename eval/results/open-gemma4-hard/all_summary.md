@@ -7,8 +7,8 @@
 
 | comparison | n | biomcp-only correct | other-only correct | McNemar p | Δacc (95% CI) |
 |---|---|---|---|---|---|
-| gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go | 60 | 26 | 0 | 0.0 | +0.433 (+0.300, +0.550) |
 | gemma-4-e4b-it-qat-q4_0|biomcp_vs_no_tools | 60 | 29 | 2 | 0.0 | +0.450 (+0.300, +0.583) |
+| gemma-4-e4b-it-qat-q4_0|biomcp_vs_biomcp_go | 60 | 26 | 0 | 0.0 | +0.433 (+0.300, +0.550) |
 | gemma-4-e4b-it-qat-q4_0|biomcp_vs_web_search | 60 | 25 | 2 | 6e-06 | +0.383 (+0.250, +0.517) |
 
 | template | gemma-4-e4b-it-qat-q4_0|biomcp | gemma-4-e4b-it-qat-q4_0|biomcp_go | gemma-4-e4b-it-qat-q4_0|no_tools | gemma-4-e4b-it-qat-q4_0|web_search |
