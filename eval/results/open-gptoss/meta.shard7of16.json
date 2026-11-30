@@ -6,6 +6,11 @@
    "shard": "7/16",
    "finished_at": "2026-11-28T05:54:49.804972+00:00",
    "pending_at_start": 64
+  },
+  {
+   "shard": "7/16",
+   "finished_at": "2026-11-30T07:08:22.983371+00:00",
+   "pending_at_start": 32
   }
  ],
  "sampling": {
