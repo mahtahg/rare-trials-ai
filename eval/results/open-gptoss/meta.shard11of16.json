@@ -11,6 +11,11 @@
    "shard": "11/16",
    "finished_at": "2026-11-30T06:49:57.971993+00:00",
    "pending_at_start": 33
+  },
+  {
+   "shard": "11/16",
+   "finished_at": "2026-11-30T07:59:11.678679+00:00",
+   "pending_at_start": 0
   }
  ],
  "sampling": {
