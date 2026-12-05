@@ -12,8 +12,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL110": {
-"valid": true,
-"chembl_entity": "molecule"
+"valid": false,
+"chembl_entity": null
 },
 "CHEMBL113": {
 "valid": true,
@@ -100,8 +100,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL1483": {
-"valid": true,
-"chembl_entity": "molecule"
+"valid": false,
+"chembl_entity": null
 },
 "CHEMBL1542": {
 "valid": true,
