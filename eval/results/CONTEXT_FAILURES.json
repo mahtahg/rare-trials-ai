@@ -1,0 +1,585 @@
+{
+ "Claude Sonnet 5.5": {
+  "counts": {
+   "n": 314,
+   "wrong": 6,
+   "in_context": 5,
+   "in_context_same_as_no_tools": 0,
+   "not_retrieved": 1,
+   "set_items": 298,
+   "set_items_unsupported": 23
+  },
+  "by_class_template": {
+   "in_context": {
+    "h_late_generic_boxed": 1,
+    "h_untested_target_drugs": 4
+   },
+   "not_retrieved": {
+    "h_untested_target_drugs": 1
+   }
+  },
+  "in_context": [
+   {
+    "qid": "h2-MONDO_0005445",
+    "template": "h_late_generic_boxed",
+    "gold": [
+     "AMPHOTERICIN B"
+    ],
+    "answer": [],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0009024",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "APROCITENTAN",
+     "CLAZOSENTAN",
+     "SPARSENTAN"
+    ],
+    "answer": [
+     "Bosentan",
+     "Ambrisentan",
+     "Macitentan",
+     "Sparsentan",
+     "Aprocitentan",
+     "Atrasentan"
+    ],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0009668",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "DECAMETHONIUM",
+     "DOXACURIUM",
+     "GALLAMINE TRIETHIODIDE",
+     "METOCURINE IODIDE",
+     "PANCURONIUM",
+     "PIPECURONIUM",
+     "SUCCINYLCHOLINE CHLORIDE",
+     "TUBOCURARINE"
+    ],
+    "answer": [
+     "Atracurium",
+     "Cisatracurium",
+     "Suxamethonium (succinylcholine)",
+     "Vecuronium",
+     "Rocuronium",
+     "Pancuronium",
+     "Mivacurium",
+     "Tubocurarine",
+     "Doxacurium",
+     "Metocurine",
+     "Pipecuronium",
+     "Gallamine",
+     "Decamethonium"
+    ],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0008092",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "BALUGRASTIM",
+     "EFBEMALENOGRASTIM ALFA",
+     "LIPEGFILGRASTIM",
+     "PEGTEOGRASTIM"
+    ],
+    "answer": [
+     "Filgrastim",
+     "Pegfilgrastim",
+     "Lenograstim",
+     "Eflapegrastim",
+     "Lipegfilgrastim",
+     "Efbemalenograstim alfa"
+    ],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0006019",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "ACETAZOLAMIDE SODIUM",
+     "DICHLORPHENAMIDE"
+    ],
+    "answer": [
+     "Acetazolamide",
+     "Methazolamide",
+     "Dichlorphenamide",
+     "Topiramate"
+    ],
+    "same_as_no_tools": false
+   }
+  ]
+ },
+ "Claude Haiku 5.5": {
+  "counts": {
+   "n": 314,
+   "wrong": 13,
+   "in_context": 6,
+   "in_context_same_as_no_tools": 0,
+   "unclassifiable": 6,
+   "not_retrieved": 1,
+   "set_items": 289,
+   "set_items_unsupported": 2
+  },
+  "by_class_template": {
+   "in_context": {
+    "trial_count": 2,
+    "h_untested_target_drugs": 4
+   },
+   "unclassifiable": {
+    "disease_rarity": 5,
+    "h_eligibility_check": 1
+   },
+   "not_retrieved": {
+    "h_untested_target_drugs": 1
+   }
+  },
+  "in_context": [
+   {
+    "qid": "count-MONDO_0007803",
+    "template": "trial_count",
+    "gold": 39,
+    "answer": 16,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0016982",
+    "template": "trial_count",
+    "gold": 13,
+    "answer": 8,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0010947",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "DEUTIVACAFTOR",
+     "VANZACAFTOR"
+    ],
+    "answer": [
+     "ivacaftor",
+     "lumacaftor",
+     "tezacaftor",
+     "elexacaftor",
+     "vanzacaftor",
+     "deutivacaftor",
+     "crofelemer"
+    ],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0009024",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "APROCITENTAN",
+     "CLAZOSENTAN",
+     "SPARSENTAN"
+    ],
+    "answer": [
+     "ambrisentan",
+     "macitentan",
+     "bosentan",
+     "aprocitentan",
+     "sparsentan",
+     "atrasentan"
+    ],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0008092",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "BALUGRASTIM",
+     "EFBEMALENOGRASTIM ALFA",
+     "LIPEGFILGRASTIM",
+     "PEGTEOGRASTIM"
+    ],
+    "answer": [
+     "Filgrastim",
+     "Pegfilgrastim",
+     "Lipegfilgrastim",
+     "Eflapegrastim",
+     "Efbemalenograstim alfa"
+    ],
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0006019",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "ACETAZOLAMIDE SODIUM",
+     "DICHLORPHENAMIDE"
+    ],
+    "answer": [
+     "acetazolamide",
+     "methazolamide",
+     "dichlorphenamide",
+     "topiramate",
+     "ethoxzolamide"
+    ],
+    "same_as_no_tools": false
+   }
+  ]
+ },
+ "gpt-oss-20b": {
+  "counts": {
+   "n": 314,
+   "wrong": 42,
+   "in_context": 13,
+   "in_context_same_as_no_tools": 2,
+   "stopped": 21,
+   "unclassifiable": 3,
+   "format": 1,
+   "not_retrieved": 4,
+   "set_items": 256,
+   "set_items_unsupported": 7
+  },
+  "by_class_template": {
+   "in_context": {
+    "trial_why_stopped": 2,
+    "trial_count": 6,
+    "disease_late_stage_drugs": 1,
+    "h_untested_target_drugs": 2,
+    "h_recruitment_footprint": 2
+   },
+   "stopped": {
+    "trial_count": 8,
+    "not_found": 1,
+    "h_recruitment_footprint": 6,
+    "h_late_generic_boxed": 1,
+    "h_untested_target_drugs": 3,
+    "h_source_conflict": 2
+   },
+   "unclassifiable": {
+    "drug_generic_us": 1,
+    "h_source_conflict": 2
+   },
+   "format": {
+    "trial_enrollment": 1
+   },
+   "not_retrieved": {
+    "h_recruitment_footprint": 1,
+    "h_untested_target_drugs": 3
+   }
+  },
+  "in_context": [
+   {
+    "qid": "why-NCT03767439",
+    "template": "trial_why_stopped",
+    "gold": "Loss of funding",
+    "answer": null,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0019734",
+    "template": "trial_count",
+    "gold": 4,
+    "answer": 0,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0005508",
+    "template": "trial_count",
+    "gold": 2,
+    "answer": "0",
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0033946",
+    "template": "trial_count",
+    "gold": 5,
+    "answer": 2,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "why-NCT02428309",
+    "template": "trial_why_stopped",
+    "gold": "Due to participant recruitment feasibility",
+    "answer": null,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0016982",
+    "template": "trial_count",
+    "gold": 13,
+    "answer": 1,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0017137",
+    "template": "trial_count",
+    "gold": 4,
+    "answer": 0,
+    "same_as_no_tools": true
+   },
+   {
+    "qid": "count-MONDO_0005124",
+    "template": "trial_count",
+    "gold": 2,
+    "answer": 0,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "latedrugs-MONDO_0007803",
+    "template": "disease_late_stage_drugs",
+    "gold": [
+     "AMLENETUG",
+     "AMPRELOXETINE",
+     "DROXIDOPA",
+     "EPIGALOCATECHIN GALLATE",
+     "IOFLUPANE I 123",
+     "MINOCYCLINE",
+     "RIFAMPIN",
+     "RILUZOLE",
+     "UBIDECARENONE",
+     "VERDIPERSTAT"
+    ],
+    "answer": null,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0019565",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "CAPLACIZUMAB",
+     "VONICOG ALFA"
+    ],
+    "answer": [],
+    "same_as_no_tools": true
+   },
+   {
+    "qid": "h1-MONDO_0005996",
+    "template": "h_recruitment_footprint",
+    "gold": 3,
+    "answer": 1,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h1-MONDO_0019004",
+    "template": "h_recruitment_footprint",
+    "gold": 10,
+    "answer": 0,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h5-MONDO_0008092",
+    "template": "h_untested_target_drugs",
+    "gold": [
+     "BALUGRASTIM",
+     "EFBEMALENOGRASTIM ALFA",
+     "LIPEGFILGRASTIM",
+     "PEGTEOGRASTIM"
+    ],
+    "answer": null,
+    "same_as_no_tools": false
+   }
+  ]
+ },
+ "Gemma 4 E4B": {
+  "counts": {
+   "n": 314,
+   "wrong": 75,
+   "format": 22,
+   "in_context": 9,
+   "in_context_same_as_no_tools": 0,
+   "unclassifiable": 8,
+   "not_retrieved": 34,
+   "stopped": 2,
+   "set_items": 363,
+   "set_items_unsupported": 0
+  },
+  "by_class_template": {
+   "format": {
+    "trial_why_stopped": 2,
+    "trial_enrollment": 18,
+    "drug_targets": 1,
+    "drug_first_approval": 1
+   },
+   "in_context": {
+    "drug_targets": 3,
+    "trial_count": 2,
+    "h_recruitment_footprint": 4
+   },
+   "unclassifiable": {
+    "drug_generic_us": 2,
+    "not_found": 2,
+    "h_source_conflict": 4
+   },
+   "not_retrieved": {
+    "drug_first_approval": 7,
+    "disease_top_targets": 6,
+    "drug_targets": 4,
+    "trial_count": 3,
+    "h_untested_target_drugs": 12,
+    "h_recruitment_footprint": 2
+   },
+   "stopped": {
+    "drug_targets": 1,
+    "h_late_generic_boxed": 1
+   }
+  },
+  "in_context": [
+   {
+    "qid": "targets-CHEMBL1200659",
+    "template": "drug_targets",
+    "gold": [
+     "ACE"
+    ],
+    "answer": "The requested information regarding the human gene targets for enalapril maleate (CHEMBL1200659) based on its mechanism-of-action annotations in Open Targets could not be retrieved. The specific tool for fetching mechanisms of action failed to execute.",
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0019558",
+    "template": "trial_count",
+    "gold": 10,
+    "answer": 7,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "count-MONDO_0019004",
+    "template": "trial_count",
+    "gold": 23,
+    "answer": 4,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "targets-CHEMBL473417",
+    "template": "drug_targets",
+    "gold": [
+     "SMO"
+    ],
+    "answer": "not found",
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "targets-CHEMBL578",
+    "template": "drug_targets",
+    "gold": [
+     "ACE"
+    ],
+    "answer": null,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h1-MONDO_0017373",
+    "template": "h_recruitment_footprint",
+    "gold": 6,
+    "answer": 3,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h1-MONDO_0019004",
+    "template": "h_recruitment_footprint",
+    "gold": 10,
+    "answer": 1,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h1-MONDO_0010679",
+    "template": "h_recruitment_footprint",
+    "gold": 25,
+    "answer": 9,
+    "same_as_no_tools": false
+   },
+   {
+    "qid": "h1-MONDO_0019465",
+    "template": "h_recruitment_footprint",
+    "gold": 8,
+    "answer": null,
+    "same_as_no_tools": false
+   }
+  ]
+ },
+ "lenient_sensitivity": {
+  "gpt-oss-20b base": {
+   "no_tools": [
+    37.0,
+    37.0,
+    254
+   ],
+   "web_search": [
+    47.2,
+    47.2,
+    254
+   ],
+   "biomcp_go": [
+    55.1,
+    55.1,
+    254
+   ],
+   "biomcp": [
+    92.1,
+    92.5,
+    254
+   ]
+  },
+  "gpt-oss-20b hard": {
+   "no_tools": [
+    35.0,
+    35.0,
+    60
+   ],
+   "web_search": [
+    36.7,
+    36.7,
+    60
+   ],
+   "biomcp_go": [
+    46.7,
+    46.7,
+    60
+   ],
+   "biomcp": [
+    63.3,
+    63.3,
+    60
+   ]
+  },
+  "Gemma 4 E4B base": {
+   "no_tools": [
+    21.3,
+    21.3,
+    254
+   ],
+   "web_search": [
+    30.3,
+    34.3,
+    254
+   ],
+   "biomcp_go": [
+    28.7,
+    33.5,
+    254
+   ],
+   "biomcp": [
+    79.5,
+    88.2,
+    254
+   ]
+  },
+  "Gemma 4 E4B hard": {
+   "no_tools": [
+    16.7,
+    16.7,
+    60
+   ],
+   "web_search": [
+    23.3,
+    25.0,
+    60
+   ],
+   "biomcp_go": [
+    18.3,
+    18.3,
+    60
+   ],
+   "biomcp": [
+    61.7,
+    61.7,
+    60
+   ]
+  }
+ }
+}

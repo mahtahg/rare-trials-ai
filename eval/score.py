@@ -126,7 +126,7 @@ def score_answer(q: dict, parsed: dict | None) -> dict:
         return {"score": float(ok), "correct": ok, "abstained": False, "abs_err": err}
     if kind == "enrollment":
         v = to_num(ans.get("count") if isinstance(ans, dict) else ans)
-        t = (ans.get("type") if isinstance(ans, dict) else str(ans)).upper() if ans else ""
+        t = (str(ans.get("type") or "") if isinstance(ans, dict) else str(ans)).upper() if ans else ""
         ok_n = v is not None and v == gold["count"]
         ok_t = gold["type"] in t
         return {"score": (ok_n + ok_t) / 2, "correct": ok_n and ok_t, "abstained": False}
