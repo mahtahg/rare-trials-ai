@@ -12,7 +12,7 @@
    "abstain_rate": 0.0,
    "parse_fail_rate": 0.0,
    "ids_emitted": 183,
-   "invalid_id_rate": 0.0,
+   "invalid_id_rate": 0.1639,
    "ungrounded_id_rate": 0.0,
    "ece": 0.1048,
    "brier": 0.0797,
@@ -33,7 +33,7 @@
    "abstain_rate": 0.04,
    "parse_fail_rate": 0.0,
    "ids_emitted": 219,
-   "invalid_id_rate": 0.0,
+   "invalid_id_rate": 0.137,
    "ungrounded_id_rate": 0.0,
    "ece": 0.1032,
    "brier": 0.1249,
@@ -75,7 +75,7 @@
    "abstain_rate": 0.04,
    "parse_fail_rate": 0.0,
    "ids_emitted": 147,
-   "invalid_id_rate": 0.0,
+   "invalid_id_rate": 0.0136,
    "ungrounded_id_rate": null,
    "ece": 0.2018,
    "brier": 0.1036,
@@ -215,22 +215,6 @@
     0.7
    ]
   },
-  "claude-haiku-5-5|biomcp_vs_web_search": {
-   "n": 50,
-   "biomcp_only_correct": 6,
-   "other_only_correct": 7,
-   "mcnemar_p": 1.0,
-   "acc_diff_ci95": [
-    -0.02,
-    -0.16,
-    0.12
-   ],
-   "score_diff_ci95": [
-    -0.016,
-    -0.16,
-    0.128
-   ]
-  },
   "claude-haiku-5-5|biomcp_vs_biomcp_go": {
    "n": 50,
    "biomcp_only_correct": 9,
@@ -245,6 +229,22 @@
     0.0778,
     -0.0556,
     0.2089
+   ]
+  },
+  "claude-haiku-5-5|biomcp_vs_web_search": {
+   "n": 50,
+   "biomcp_only_correct": 6,
+   "other_only_correct": 7,
+   "mcnemar_p": 1.0,
+   "acc_diff_ci95": [
+    -0.02,
+    -0.16,
+    0.12
+   ],
+   "score_diff_ci95": [
+    -0.016,
+    -0.16,
+    0.128
    ]
   }
  },
