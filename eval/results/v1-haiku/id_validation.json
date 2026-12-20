@@ -388,8 +388,8 @@
 "chembl_entity": "target"
 },
 "CHEMBL2096650": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL2103827": {
 "valid": true,
@@ -412,8 +412,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL2109321": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL2109334": {
 "valid": true,
@@ -448,8 +448,8 @@
 "chembl_entity": "target"
 },
 "CHEMBL2363135": {
-"valid": false,
-"chembl_entity": "none"
+"valid": true,
+"chembl_entity": "target"
 },
 "CHEMBL2364164": {
 "valid": true,
@@ -520,8 +520,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL361497": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL3622821": {
 "valid": true,
@@ -532,8 +532,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL370143": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL3702854": {
 "valid": true,
@@ -732,8 +732,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL830": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL847": {
 "valid": true,
