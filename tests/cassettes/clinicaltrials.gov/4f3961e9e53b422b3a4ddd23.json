@@ -1,8 +1,8 @@
 {
  "json_body": null,
  "method": "GET",
- "retrieved_at": "2026-12-15T01:28:04+00:00",
+ "retrieved_at": "2026-12-21T15:01:01+00:00",
  "status": 200,
- "text": "{\n  \"apiVersion\" : \"2.0.5\",\n  \"dataTimestamp\" : \"2026-12-14T10:00:04\"\n}",
+ "text": "{\n  \"apiVersion\" : \"2.0.5\",\n  \"dataTimestamp\" : \"2026-12-18T10:00:05\"\n}",
  "url": "https://clinicaltrials.gov/api/v2/version"
 }

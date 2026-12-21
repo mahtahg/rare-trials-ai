@@ -4,7 +4,22 @@ The event loop scope for asynchronous fixtures will default to the fixture scope
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
 .....OT metformin stage: APPROVAL
 .OT stage values: ['APPROVAL', 'EARLY_PHASE_1', 'IND', 'PHASE_1', 'PHASE_1_2', 'PHASE_2', 'PHASE_2_3', 'PHASE_3', 'UNKNOWN']
-.......
+..F....
+=================================== FAILURES ===================================
+__________________________ test_fda_generic_and_label __________________________
+
+    async def test_fda_generic_and_label():
+        g = await fda.generic_availability("metformin hydrochloride")
+        _prov_ok(g)
+        assert g["data"]["generic_available_us"] is True
+        assert g["data"]["n_anda"] > 10
+        lab = await fda.label("sirolimus")
+>       assert "lymphangioleiomyomatosis" in (lab["data"]["indications_and_usage"] or "").lower()
+E       AssertionError: assert 'lymphangioleiomyomatosis' in '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )'
+E        +  where '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )' = <built-in method lower of str object at 0x7faeba7c01e0>()
+E        +    where <built-in method lower of str object at 0x7faeba7c01e0> = ('1 INDICATIONS AND USAGE FYARRO ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (PEComa). ( 1 )').lower
+
+tests/test_sources_live.py:95: AssertionError
 ==================================== PASSES ====================================
 =========================== short test summary info ============================
 PASSED tests/test_sources_live.py::test_ctgov_search_and_get
@@ -15,9 +30,11 @@ PASSED tests/test_sources_live.py::test_opentargets_search_disease_and_targets
 PASSED tests/test_sources_live.py::test_opentargets_drug_metformin
 PASSED tests/test_sources_live.py::test_opentargets_disease_drugs
 PASSED tests/test_sources_live.py::test_chembl_metformin
-PASSED tests/test_sources_live.py::test_fda_generic_and_label
 PASSED tests/test_sources_live.py::test_fda_finds_applications_without_openfda_block
 PASSED tests/test_sources_live.py::test_fda_unknown_ingredient
 PASSED tests/test_sources_live.py::test_europepmc_search_and_get
 PASSED tests/test_sources_live.py::test_orphanet_lookup_and_prevalence
-13 passed, 17 deselected in 33.38s
+FAILED tests/test_sources_live.py::test_fda_generic_and_label - AssertionError: assert 'lymphangioleiomyomatosis' in '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )'
+ +  where '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )' = <built-in method lower of str object at 0x7faeba7c01e0>()
+ +    where <built-in method lower of str object at 0x7faeba7c01e0> = ('1 INDICATIONS AND USAGE FYARRO ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (PEComa). ( 1 )').lower
+1 failed, 12 passed, 17 deselected in 61.11s (0:01:01)
