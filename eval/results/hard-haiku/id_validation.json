@@ -12,16 +12,16 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL110": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL113": {
 "valid": true,
 "chembl_entity": "molecule"
 },
 "CHEMBL118": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL1200580": {
 "valid": true,
@@ -156,8 +156,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL2109334": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL2206196": {
 "valid": true,
@@ -272,8 +272,8 @@
 "chembl_entity": "molecule"
 },
 "CHEMBL501867": {
-"valid": false,
-"chembl_entity": null
+"valid": true,
+"chembl_entity": "molecule"
 },
 "CHEMBL529": {
 "valid": true,
