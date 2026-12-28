@@ -16,8 +16,8 @@ __________________________ test_fda_generic_and_label __________________________
         lab = await fda.label("sirolimus")
 >       assert "lymphangioleiomyomatosis" in (lab["data"]["indications_and_usage"] or "").lower()
 E       AssertionError: assert 'lymphangioleiomyomatosis' in '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )'
-E        +  where '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )' = <built-in method lower of str object at 0x7faeba7c01e0>()
-E        +    where <built-in method lower of str object at 0x7faeba7c01e0> = ('1 INDICATIONS AND USAGE FYARRO ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (PEComa). ( 1 )').lower
+E        +  where '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )' = <built-in method lower of str object at 0x7f328400ca50>()
+E        +    where <built-in method lower of str object at 0x7f328400ca50> = ('1 INDICATIONS AND USAGE FYARRO ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (PEComa). ( 1 )').lower
 
 tests/test_sources_live.py:95: AssertionError
 ==================================== PASSES ====================================
@@ -35,6 +35,6 @@ PASSED tests/test_sources_live.py::test_fda_unknown_ingredient
 PASSED tests/test_sources_live.py::test_europepmc_search_and_get
 PASSED tests/test_sources_live.py::test_orphanet_lookup_and_prevalence
 FAILED tests/test_sources_live.py::test_fda_generic_and_label - AssertionError: assert 'lymphangioleiomyomatosis' in '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )'
- +  where '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )' = <built-in method lower of str object at 0x7faeba7c01e0>()
- +    where <built-in method lower of str object at 0x7faeba7c01e0> = ('1 INDICATIONS AND USAGE FYARRO ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (PEComa). ( 1 )').lower
-1 failed, 12 passed, 17 deselected in 61.11s (0:01:01)
+ +  where '1 indications and usage fyarro ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (pecoma). ( 1 )' = <built-in method lower of str object at 0x7f328400ca50>()
+ +    where <built-in method lower of str object at 0x7f328400ca50> = ('1 INDICATIONS AND USAGE FYARRO ® is indicated for the treatment of adult patients with locally advanced unresectable ...atients with locally advanced unresectable or metastatic malignant perivascular epithelioid cell tumor (PEComa). ( 1 )').lower
+1 failed, 12 passed, 17 deselected in 11.53s
